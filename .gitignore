@@ -1,0 +1,8 @@
+# mídia bruta (não publicada)
+/PHOTOS/
+/VIDEO/
+/DRONE/
+/.work/
+
+# sistema
+.DS_Store

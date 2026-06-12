@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Casa Toledo — Sobrado de Alto Padrão | Tour Imersivo 3D</title>
+  <meta name="description" content="Conheça a Casa Toledo em um tour imersivo: sobrado de alto padrão com 2 pavimentos, piscina, área gourmet e acabamento em mármore. Percorra cada cômodo com o scroll." />
+  <meta property="og:title" content="Casa Toledo — Tour Imersivo 3D" />
+  <meta property="og:description" content="Sobrado de alto padrão · 2 pavimentos · Piscina · Área gourmet. Faça o tour pela casa sem sair de onde está." />
+  <meta property="og:image" content="assets/photos/p02.jpg" />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏠</text></svg>" />
+</head>
+<body>
+
+  <!-- ============ PRELOADER ============ -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader__inner">
+      <p class="preloader__kicker">Toledo · Paraná</p>
+      <h1 class="preloader__logo">CASA&nbsp;TOLEDO</h1>
+      <div class="preloader__bar"><span id="preloaderFill"></span></div>
+      <p class="preloader__pct" id="preloaderPct">0%</p>
+    </div>
+  </div>
+
+  <!-- grain + vinheta cinematográfica -->
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- barra de progresso global (mobile) -->
+  <div class="topbar" id="topbar"><span id="topbarFill"></span></div>
+
+  <header class="nav" id="nav">
+    <span class="nav__brand">CASA&nbsp;TOLEDO</span>
+    <a class="nav__cta" href="#visita">Agendar visita</a>
+  </header>
+
+  <main id="main">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="hero">
+      <video class="hero__video" id="heroVideo" muted playsinline loop preload="auto"
+             poster="assets/poster/hero.jpg">
+        <source src="assets/video/hero.mp4" type="video/mp4" />
+      </video>
+      <div class="hero__scrim"></div>
+      <div class="hero__content">
+        <p class="hero__kicker reveal-line"><span>Toledo · Paraná · Brasil</span></p>
+        <h1 class="hero__title">
+          <span class="reveal-line"><span>Uma casa para</span></span>
+          <span class="reveal-line"><span><em>viver o extraordinário</em></span></span>
+        </h1>
+        <p class="hero__sub reveal-line"><span>Sobrado de alto padrão · 2 pavimentos · Piscina privativa · Área gourmet</span></p>
+      </div>
+      <div class="hero__scrollcue">
+        <span class="hero__scrollcue-label">Role para entrar</span>
+        <span class="hero__scrollcue-line"></span>
+      </div>
+    </section>
+
+    <!-- ============ MANIFESTO ============ -->
+    <section class="manifesto">
+      <p class="manifesto__text" id="manifestoText">
+        Atravesse a porta <em>sem sair de onde está.</em><br />
+        Role e caminhe por cada ambiente — como um drone, <em>quarto por quarto.</em>
+      </p>
+    </section>
+
+    <!-- ============ TOUR (scroll-scrub) ============ -->
+    <section class="tour" id="tour">
+      <div class="tour__sticky" id="tourSticky">
+        <video class="tour__video" id="tourVideo" muted playsinline preload="none"
+               poster="assets/poster/tour.jpg"></video>
+        <div class="tour__vignette"></div>
+
+        <!-- carregamento do tour -->
+        <div class="tour__loading" id="tourLoading">
+          <div class="tour__loading-ring"><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="36"/><circle id="tourLoadingArc" cx="40" cy="40" r="36"/></svg>
+            <span id="tourLoadingPct">0%</span>
+          </div>
+          <p>Preparando o tour imersivo…</p>
+        </div>
+
+        <!-- capítulo atual -->
+        <div class="tour__chapter">
+          <p class="tour__floor" id="tourFloor">Térreo</p>
+          <h2 class="tour__chapter-title" id="chapterTitle">Chegada</h2>
+          <p class="tour__chapter-sub" id="chapterSub">A rua tranquila e o portão de entrada</p>
+        </div>
+
+        <!-- trilho de capítulos (desktop) -->
+        <nav class="tour__rail" id="tourRail" aria-label="Capítulos do tour"></nav>
+      </div>
+    </section>
+
+    <!-- ============ GALERIA 3D ============ -->
+    <section class="gallery" id="galeria">
+      <div class="gallery__head">
+        <p class="section-kicker">A casa em detalhes</p>
+        <h2 class="section-title">Cada ambiente, <em>um convite</em></h2>
+      </div>
+      <div class="gallery__grid" id="galleryGrid">
+        <!-- preenchido via JS -->
+      </div>
+    </section>
+
+    <!-- ============ DESTAQUES ============ -->
+    <section class="features">
+      <div class="features__grid">
+        <article class="feature"><h3>2</h3><p>Pavimentos amplos com pé-direito generoso</p></article>
+        <article class="feature"><h3>Piscina</h3><p>Privativa, com deck de madeira e sol da tarde</p></article>
+        <article class="feature"><h3>Gourmet</h3><p>Área de viver ao ar livre, integrada à piscina</p></article>
+        <article class="feature"><h3>Mármore</h3><p>Escada em mármore preto e banheiros revestidos</p></article>
+        <article class="feature"><h3>Suíte</h3><p>Master com banho duplo e varanda com vista aberta</p></article>
+        <article class="feature"><h3>Garagem</h3><p>Coberta, espaçosa, para vários veículos</p></article>
+      </div>
+    </section>
+
+    <!-- ============ FINAL / CTA ============ -->
+    <section class="final" id="visita">
+      <video class="final__video" id="finalVideo" muted playsinline loop preload="none"
+             poster="assets/poster/aerial.jpg">
+        <source src="assets/video/aerial.mp4" type="video/mp4" />
+      </video>
+      <div class="final__scrim"></div>
+      <div class="final__content">
+        <p class="section-kicker">O próximo passo é seu</p>
+        <h2 class="final__title">Viva esta experiência <em>ao vivo</em></h2>
+        <p class="final__sub">Agende uma visita e sinta o que nenhuma tela consegue mostrar.</p>
+        <a class="final__cta" href="https://wa.me/5545999999999?text=Ol%C3%A1!%20Quero%20agendar%20uma%20visita%20%C3%A0%20Casa%20Toledo."
+           target="_blank" rel="noopener">Agendar minha visita</a>
+      </div>
+      <footer class="footer">
+        <span>CASA TOLEDO — Toledo · PR</span>
+        <span>Tour imersivo · 2026</span>
+      </footer>
+    </section>
+
+  </main>
+
+  <!-- ============ LIGHTBOX ============ -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lightbox__close" id="lightboxClose" aria-label="Fechar">×</button>
+    <button class="lightbox__nav lightbox__nav--prev" id="lightboxPrev" aria-label="Anterior">‹</button>
+    <figure>
+      <img id="lightboxImg" src="" alt="" />
+      <figcaption id="lightboxCaption"></figcaption>
+    </figure>
+    <button class="lightbox__nav lightbox__nav--next" id="lightboxNext" aria-label="Próxima">›</button>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
